@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaGlow – Smart Desk Lamp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .cart-open { transform: translateX(0) !important; }
+    .overlay-open { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">N</div>
+        <span class="font-semibold text-xl">NovaGlow</span>
+      </div>
+      <button id="cartBtn" class="relative p-2 hover:bg-gray-100 rounded-full transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span id="cartCount" class="absolute -top-1 -right-1 bg-indigo-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      
+      <!-- Product Image -->
+      <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80" 
+          alt="NovaGlow Smart Desk Lamp"
+          class="w-full h-80 md:h-[420px] object-cover"
+        />
+      </div>
+
+      <!-- Product Info -->
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">NovaGlow Smart Desk Lamp</h1>
+        <p class="text-indigo-600 font-medium mb-4">App-controlled • Wireless Charging • Ambient Modes</p>
+        
+        <div class="flex items-baseline gap-3 mb-6">
+          <span class="text-3xl font-bold">$89</span>
+          <span class="text-gray-400 line-through">$129</span>
+          <span class="bg-green-100 text-green-700 text-sm px-2 py-1 rounded-full">31% off</span>
+        </div>
+
+        <p class="text-gray-600 mb-6 leading-relaxed">
+          Transform your workspace with the NovaGlow. Enjoy seamless brightness control via the companion app, 
+          a built-in wireless charging pad for your phone, and beautiful ambient lighting modes for focus or relaxation.
+        </p>
+
+        <ul class="space-y-2 mb-8 text-sm">
+          <li class="flex items-center gap-2">
+            <span class="text-green-500">✓</span> App control (iOS & Android)
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-green-500">✓</span> 15W wireless charging pad
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-green-500">✓</span> 5 ambient lighting scenes
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-green-500">✓</span> USB-C powered • Energy efficient
+          </li>
+        </ul>
+
+        <!-- Quantity + Add to Cart -->
+        <div class="flex items-center gap-4 mb-6">
+          <div class="flex items-center border rounded-lg">
+            <button id="decreaseQty" class="px-3 py-2 text-lg hover:bg-gray-100">−</button>
+            <span id="quantity" class="px-4 py-2 font-medium">1</span>
+            <button id="increaseQty" class="px-3 py-2 text-lg hover:bg-gray-100">+</button>
+          </div>
+          <button id="addToCart" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-6 rounded-lg transition">
+            Add to Cart
+          </button>
+        </div>
+
+        <p class="text-sm text-gray-500">Free shipping on orders over $50 • 30-day returns</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cart Overlay -->
+  <div id="overlay" class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity z-40"></div>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col">
+    <div class="p-5 border-b flex items-center justify-between">
+      <h2 class="text-xl font-semibold">Your Cart</h2>
+      <button id="closeCart" class="p-2 hover:bg-gray-100 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5">
+      <!-- Cart items will be injected here -->
+    </div>
+
+    <div class="p-5 border-t">
+      <div class="flex justify-between mb-4 text-lg font-medium">
+        <span>Total</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <button id="checkoutBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (simple) -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+      <h3 class="text-2xl font-bold mb-4">Checkout</h3>
+      <p class="text-gray-600 mb-6">This is a demo. In a real app this would connect to Stripe / PayPal.</p>
+      
+      <div class="space-y-3 mb-6">
+        <input type="text" placeholder="Full Name" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="email" placeholder="Email" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="text" placeholder="Shipping Address" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      </div>
+
+      <div class="flex gap-3">
+        <button id="cancelCheckout" class="flex-1 border py-2.5 rounded-lg hover:bg-gray-50">Cancel</button>
+        <button id="placeOrder" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-lg hover:bg-indigo-700">
+          Place Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Product data
+    const product = {
+      id: 1,
+      name: "NovaGlow Smart Desk Lamp",
+      price: 89,
+      image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=200&q=80"
+    };
+
+    // State
+    let quantity = 1;
+    let cart = JSON.parse(localStorage.getItem("novaglow-cart")) || [];
+
+    // DOM elements
+    const qtyEl = document.getElementById("quantity");
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartSidebar = document.getElementById("cartSidebar");
+    const overlay = document.getElementById("overlay");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    // Quantity controls
+    document.getElementById("increaseQty").addEventListener("click", () => {
+      quantity++;
+      qtyEl.textContent = quantity;
+    });
+
+    document.getElementById("decreaseQty").addEventListener("click", () => {
+      if (quantity > 1) {
+        quantity--;
+        qtyEl.textContent = quantity;
+      }
+    });
+
+    // Add to cart
+    document.getElementById("addToCart").addEventListener("click", () => {
+      const existing = cart.find(item => item.id === product.id);
+      if (existing) {
+        existing.qty += quantity;
+      } else {
+        cart.push({ ...product, qty: quantity });
+      }
+      saveCart();
+      updateCartUI();
+      openCart();
+      
+      // Reset quantity
+      quantity = 1;
+      qtyEl.textContent = 1;
+    });
+
+    // Cart open/close
+    document.getElementById("cartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    overlay.addEventListener("click", closeCart);
+
+    function openCart() {
+      cartSidebar.classList.add("cart-open");
+      overlay.classList.add("overlay-open");
+    }
+
+    function closeCart() {
+      cartSidebar.classList.remove("cart-open");
+      overlay.classList.remove("overlay-open");
+    }
+
+    // Update cart UI
+    function updateCartUI() {
+      // Badge
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      if (totalItems > 0) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.remove("hidden");
+      } else {
+        cartCount.classList.add("hidden");
+      }
+
+      // Items list
+      if (cart.length === 0) {
+        cartItems.innerHTML = `<p class="text-gray-500 text-center mt-10">Your cart is empty</p>`;
+        checkoutBtn.disabled = true;
+      } else {
+        cartItems.innerHTML = cart.map(item => `
+          <div class="flex gap-4 mb-5">
+            <img src="${item.image}" class="w-20 h-20 object-cover rounded-lg" alt="${item.name}">
+            <div class="flex-1">
+              <h4 class="font-medium">${item.name}</h4>
+              <p class="text-sm text-gray-500">$${item.price} × ${item.qty}</p>
+              <button onclick="removeItem(${item.id})" class="text-sm text-red-500 mt-1 hover:underline">Remove</button>
+            </div>
+            <div class="font-medium">$${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+        `).join("");
+        checkoutBtn.disabled = false;
+      }
+
+      // Total
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      cartTotal.textContent = `$${total.toFixed(2)}`;
+    }
+
+    // Remove item
+    window.removeItem = function(id) {
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
+      updateCartUI();
+    };
+
+    // Save to localStorage
+    function saveCart() {
+      localStorage.setItem("novaglow-cart", JSON.stringify(cart));
+    }
+
+    // Checkout
+    checkoutBtn.addEventListener("click", () => {
+      closeCart();
+      checkoutModal.classList.remove("hidden");
+    });
+
+    document.getElementById("cancelCheckout").addEventListener("click", () => {
+      checkoutModal.classList.add("hidden");
+    });
+
+    document.getElementById("placeOrder").addEventListener("click", () => {
+      alert("🎉 Order placed successfully!\n\nThank you for your purchase.\n(This is a demo – no real payment was processed)");
+      cart = [];
+      saveCart();
+      updateCartUI();
+      checkoutModal.classList.add("hidden");
+    });
+
+    // Initial render
+    updateCartUI();
+  </script>
+</body>
+</html>
